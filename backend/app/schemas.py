@@ -29,3 +29,29 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+
+
+# ======== 值班代班签认接口契约 ========
+
+class DelegationCreatePayload(BaseModel):
+    """依据已批准加班单办理代班授权。"""
+    operator: str
+    overtime_order_id: int
+    shift_name: str | None = None  # 缺省时按加班单起止时间推断
+
+
+class DelegationWithdrawPayload(BaseModel):
+    """设备主管撤回代班授权。"""
+    operator: str
+
+
+class DutySignPayload(BaseModel):
+    """签认值班日志：本人签认无需授权；代班签认须出示代班授权 id。"""
+    operator: str
+    delegation_id: int | None = None
+
+
+class SupplementPayload(BaseModel):
+    """从接班详情页补记原日志。"""
+    operator: str
+    content: str
